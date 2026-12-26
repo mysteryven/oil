@@ -9,39 +9,27 @@
     },
     "type": "module",
     "scripts": {
-        "dev": "tsx src/cli.tsx",
+        "dev": "unbuild && node bin/oil.mjs",
         "build": "unbuild",
-        "lint": "oxlint -D correctness"
+        "lint": "oxlint -D correctness && tsc",
+        "test": "unbuild && node --test --test-concurrency=6 'test/*.test.ts'"
     },
     "files": [
         "dist",
         "bin"
     ],
     "dependencies": {
-        "fs-extra": "^11.2.0",
         "ink": "^5.0.1",
-        "ink-text-input": "^6.0.0",
         "meow": "^11.0.0",
-        "react": "^18.2.0",
-        "tsx": "^4.19.1"
+        "react": "^18.2.0"
     },
     "devDependencies": {
-        "@types/fs-extra": "^11.0.4",
         "@types/node": "^22.7.4",
         "@types/react": "^18.0.32",
-        "chalk": "^5.2.0",
+        "@xterm/headless": "^6.0.0",
+        "node-pty": "^1.1.0",
         "oxlint": "^0.9.9",
-        "ts-node": "^10.9.1",
         "typescript": "^5.0.3",
         "unbuild": "^2.0.0"
-    },
-    "ava": {
-        "extensions": {
-            "ts": "module",
-            "tsx": "module"
-        },
-        "nodeArguments": [
-            "--loader=ts-node/esm"
-        ]
     }
 }

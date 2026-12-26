@@ -1,61 +1,57 @@
 <h1 align="center">oil</h1>
 
-<p align="center">Manage and navigate file system easily from your terminal!</p>
+<p align="center">Manage and navigate your files from the terminal. Like <a href="https://github.com/stevearc/oil.nvim">oil.nvim</a>, without Neovim.</p>
 
-![CleanShot 2024-10-07 at 22 28 20@2x](https://github.com/user-attachments/assets/4f77fca7-27b3-4a2a-8498-cc34be526ac8)
-
-## Motivation
-
-I usually miss `-p` when `mkdir foo/bar/baz` or use `touch` to create a file that directory doesn't exist. I want
-to use the [oil]'s way to manage my file system anytime.
+```
+~/my-app
+ src/                 ╭───────────────────────────────╮
+ package.json         │ readme.md             o: open │
+ readme.md            │ 1 # My app                    │
+                      ╰───────────────────────────────╯
+```
 
 ## Install
 
-```bash
+```sh
 npm install --global oil-terminal
 ```
 
-If you don't have npm yet, you can install the [node](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
+Then run `oil`, or `oil some/dir`.
 
-## Usage
+## Keys
 
-#### Start
+| Key | |
+| --- | --- |
+| `j` `k` | Move |
+| `Enter` `-` | Open, go to the parent |
+| `f` | Find by name, in all directories below |
+| `/` | Filter this directory |
+| `Ctrl-P` | Preview |
+| `o` | Open in the default app |
+| `a` | Add `file`, `dir/`, `new/dirs/file` or `link -> target` |
+| `r` | Rename or move |
+| `y` `x` `p` | Copy, cut, paste |
+| `d` | Delete: asks first, then moves to the trash |
+| `u` | Undo |
+| `Space` | Mark, to work on many at once |
+| `?` | Show all keys |
+| `q` | Exit |
 
-```bash
-oil
+An existing file is never replaced. Windows has no trash support yet, so deleting there is forever.
+
+## Change the directory of your shell
+
+Add this to `~/.zshrc` or `~/.bashrc`. Then press `` ` `` in a directory, and your shell is there when you exit:
+
+```sh
+oil() {
+  local file="$(mktemp)"
+  command oil "$@" --cwd-file "$file"
+  cd "$(cat "$file")"
+  rm -f "$file"
+}
 ```
 
-#### Exit
+## License
 
-Press `q`.
-
-#### Navigate
-
-- `<Keyup>` / `k`: Move up.
-- `<Keydown>` / `j`: Move down.
-
-#### Add file or directory
-
-Press `a`, if the string ends with `/`, it will add a directory, otherwise it will add a file.
-
-Then press `<Enter>` to confirm.
-
-#### Delete file or directory
-
-Press `d`, then press `y` to confirm
-
-#### Move to parent directory
-
-Press `-`.
-
-#### Move to child directory
-
-Press `=`
-
-## Credits
-
-Really inspired by [oil]!
-
-Any feedback is welcome!
-
-[oil]: https://github.com/stevearc/oil.nvim
+[MIT](./LICENSE)
